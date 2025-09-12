@@ -27,7 +27,8 @@ function App() {
       console.log(data);
 
     
-      const converted = data.rates[toCurrency] * amount;
+      const converted = (amount / data.rates[fromCurrency]) * data.rates[toCurrency];
+
       setResult(`${amount} ${fromCurrency} = ${converted} ${toCurrency}`);
     } catch (error) {
       console.error(error);
