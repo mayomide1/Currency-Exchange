@@ -9,16 +9,18 @@ function App() {
 
   const formatter = new Intl.NumberFormat("en-US");
 
+  const apiKey = import.meta.env.VITE_API_KEY
+
   async function fetchData() {
     try {
       if (!amount) {
-        setError("Please enter an amount");
+        setError("Enter an amount");
         return;
       }
       setError("");
 
       const response = await fetch(
-        `https://api.exchangeratesapi.io/latest?access_key=1ba34af16afb14ed8ca5e17828a07e7d`
+        `https://api.exchangeratesapi.io/latest?access_key=${apiKey}`
       );
 
       if (!response.ok) {
